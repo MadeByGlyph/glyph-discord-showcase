@@ -1,25 +1,37 @@
 # Glyph Discord
 
-Glyph Discord gives each server an on/off switch for welcomes and personal replies. The Vencord desktop plugin listens while Discord is open. A Discord bot posts in the channel where the event happened. Every server starts off.
+Glyph Discord now shuffles **Welcome**, **Friends** and **Blacklist** sayings. With three phrases, each gets a turn before the next round begins. The last phrase of one round can’t open the next when there are at least two choices.
 
-## Welcome someone new
+The Vencord desktop plugin listens while Discord is open. A Discord bot posts in the channel that triggered the reply. Every server starts off. Enabled servers share the same lists and rotation progress.
 
-When Discord announces a new member, Glyph Discord picks one greeting from the phrase menu. Three come preloaded. **+ Name** inserts a display name without a ping. The preview shows how the greeting will read before anyone sees it in chat.
+## Welcome
 
-<img src="welcome.png" width="480" alt="Glyph Discord welcome settings with server switch and a sample greeting for River">
+Discord’s new-member announcement triggers a greeting. Use the dropdown to preview or delete a phrase. **+ Name** inserts the current display name without a ping.
 
-## Choose who gets a reply
+<img src="welcome.png" width="480" alt="Glyph Discord Welcome panel showing three phrases on shuffle">
 
-Search the members Discord has loaded for a server, then add someone to **Friends** or **Blacklist**. Each person gets two sets of phrases, one for a join announcement and another for chat. Add or delete phrases in either set. An empty set stays silent.
+*Welcome starts with three phrases. The preview shows how the selected greeting reads for River.*
 
-Glyph Discord matches by Discord ID, so changing a nickname keeps the same rules. Lists carry across enabled servers. The blacklist controls replies only. Chat cooldowns limit repeated greetings.
+## Friends and Blacklist
 
-<img src="friends.png" width="480" alt="Glyph Discord member search and separate join and chat controls for a fictional friend">
+Search loaded server members by name, username or ID. Glyph Discord remembers each selection by Discord ID through name changes. Each person gets separate join and chat rotations. The blacklist controls replies only.
 
-## Build status
+<img src="friends.png" width="410" alt="Friends settings with separate three-phrase join and chat rotations"> <img src="blacklist.png" width="410" alt="Blacklist settings with a separate collection of join and chat replies">
 
-The first desktop build compiled with Vencord and passed TypeScript checks. Six automated tests covered reply rules and a simulated bot request. A Chrome test used sample members and simulated Discord events to check the settings, saved changes and replies after a rename. Both screenshots come from that test.
+*Friends and Blacklist each start new entries with three sayings for joins and three for chat. Add phrases to an existing list to expand it. Removing every phrase silences that trigger.*
 
-Live delivery still needs a server test with an installed bot and channel permissions. Servers that suppress Discord’s new-member announcement won’t trigger welcomes.
+Editing a list starts a fresh round for that list. Restarting the plugin resets all rounds. Chat cooldowns and duplicate events skip a turn without consuming a phrase.
 
-[Glyph Discord source and setup · private access](https://github.com/MadeByGlyph/glyph-discord/tree/8033ad3)
+## Verification
+
+Glyph Discord passed eight automated tests, the Vencord desktop build and the TypeScript check. In Chrome, six simulated chat messages went through the plugin’s message handler. Both rounds used all three Blacklist replies once. The first reply of round two differed from the last reply of round one.
+
+All three screenshots show the plugin panel in Chrome with fictional members, a simulated token status and a mock bot. Live delivery still needs a Discord server test. Welcomes require Discord’s built-in join announcements.
+
+[Glyph Discord source and setup · private access](https://github.com/MadeByGlyph/glyph-discord/tree/e6a11fe4bea36070c4aebb2d6f491e3c076652b7)
+
+## Credits
+
+[Vendicated and the Vencord contributors](https://github.com/Vendicated/Vencord) provide the desktop plugin framework. [Discord](https://docs.discord.com/developers/resources/message) defines message events and the bot API. MadeByGlyph built Glyph Discord’s editor, member rules and phrase rotation.
+
+The settings test uses [React and React DOM](https://github.com/react/react) from the React team and contributors, [esbuild](https://github.com/evanw/esbuild) by Evan Wallace and contributors, and [Playwright](https://github.com/microsoft/playwright) by Microsoft and contributors to run the panel in [Google Chrome](https://www.google.com/chrome/). The [Node.js contributors](https://github.com/nodejs/node) provide the runtime and test runner. Microsoft and the [TypeScript contributors](https://github.com/microsoft/TypeScript) provide the type checker.
